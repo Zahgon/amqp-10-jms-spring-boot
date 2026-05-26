@@ -18,7 +18,6 @@ package org.amqphub.spring.boot.jms.autoconfigure;
 
 import org.messaginghub.pooled.jms.JmsPoolConnectionFactory;
 import org.springframework.boot.jms.autoconfigure.JmsPoolConnectionFactoryFactory;
-
 import jakarta.jms.ConnectionFactory;
 
 /**
@@ -32,7 +31,6 @@ public class AMQP10JMSJmsPoolConnectionFactoryFactory extends JmsPoolConnectionF
 
     public AMQP10JMSJmsPoolConnectionFactoryFactory(AMQP10JMSJmsPoolConnectionFactoryProperties properties) {
         super(properties);
-
         this.properties = properties;
     }
 
@@ -47,26 +45,6 @@ public class AMQP10JMSJmsPoolConnectionFactoryFactory extends JmsPoolConnectionF
      */
     @Override
     public JmsPoolConnectionFactory createPooledConnectionFactory(ConnectionFactory connectionFactory) {
-        final JmsPoolConnectionFactory cf = new JmsPoolConnectionFactory();
-
-        cf.setConnectionFactory(connectionFactory);
-        cf.setUseProviderJMSContext(properties.isUseProviderJMSContext());
-        cf.setExplicitProducerCacheSize(properties.getExplicitProducerCacheSize());
-        cf.setUseAnonymousProducers(properties.isUseAnonymousProducers());
-        cf.setMaxConnections(properties.getMaxConnections());
-        cf.setMaxSessionsPerConnection(properties.getMaxSessionsPerConnection());
-        cf.setBlockIfSessionPoolIsFull(properties.isBlockIfFull());
-
-        if (properties.getBlockIfFullTimeout() != null) {
-            cf.setBlockIfSessionPoolIsFullTimeout(properties.getBlockIfFullTimeout().toMillis());
-        }
-        if (properties.getIdleTimeout() != null) {
-            cf.setConnectionIdleTimeout((int) properties.getIdleTimeout().toMillis());
-        }
-        if (properties.getTimeBetweenExpirationCheck() != null) {
-            cf.setConnectionCheckInterval(properties.getTimeBetweenExpirationCheck().toMillis());
-        }
-
-        return cf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -33,14 +33,10 @@ public class PooledMessageProducer implements CommandLineRunner {
 
     @Override
     public void run(String... strings) throws Exception {
-        final String messageText = "Hello World";
-        LOG.info("============= Sending: " + messageText);
-        sendMessage(messageText);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void sendMessage(String payload) {
-        for (int i = 0; i < 10; ++i) {
-            this.jmsTemplate.convertAndSend("example", payload);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

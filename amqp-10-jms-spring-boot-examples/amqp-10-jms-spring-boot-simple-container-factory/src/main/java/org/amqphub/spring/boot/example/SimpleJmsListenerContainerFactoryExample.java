@@ -23,7 +23,6 @@ import org.springframework.jms.annotation.EnableJms;
 import org.springframework.jms.config.DefaultJmsListenerContainerFactory;
 import org.springframework.jms.config.JmsListenerContainerFactory;
 import org.springframework.jms.config.SimpleJmsListenerContainerFactory;
-
 import jakarta.jms.ConnectionFactory;
 
 /**
@@ -35,18 +34,11 @@ import jakarta.jms.ConnectionFactory;
 public class SimpleJmsListenerContainerFactoryExample {
 
     public static void main(String[] args) {
-        SpringApplication.run(SimpleJmsListenerContainerFactoryExample.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean(name = "QpidJMSContainerFactory")
     public JmsListenerContainerFactory<?> queue(ConnectionFactory cf) {
-        SimpleJmsListenerContainerFactory factory = new SimpleJmsListenerContainerFactory();
-
-        // Configure the factory using the provided JMS ConnectionFactory and apply
-        // application defined configuration to the SimpleJmsListenerContainerFactory
-        factory.setConnectionFactory(cf);
-        factory.setSessionTransacted(false);
-
-        return factory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

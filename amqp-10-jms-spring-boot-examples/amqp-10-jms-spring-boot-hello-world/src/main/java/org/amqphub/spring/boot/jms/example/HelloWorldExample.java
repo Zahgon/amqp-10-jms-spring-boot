@@ -28,6 +28,6 @@ import org.springframework.jms.annotation.EnableJms;
 public class HelloWorldExample {
 
     public static void main(String[] args) {
-        SpringApplication.run(HelloWorldExample.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

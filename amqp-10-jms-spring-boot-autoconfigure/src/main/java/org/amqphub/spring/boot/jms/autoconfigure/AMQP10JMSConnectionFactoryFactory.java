@@ -60,53 +60,16 @@ public class AMQP10JMSConnectionFactoryFactory {
      * @return a newly created and configured JmsConnectionFactory instance.
      */
     public JmsConnectionFactory createConnectionFactory(Class<JmsConnectionFactory> factoryClass) {
-        try {
-            JmsConnectionFactory factory = factoryClass.getConstructor().newInstance();
-
-            factory.setRemoteURI(properties.getRemoteUrl());
-
-            if (StringUtils.hasLength(properties.getUsername())) {
-                factory.setUsername(properties.getUsername());
-            }
-
-            if (StringUtils.hasLength(properties.getPassword())) {
-                factory.setPassword(properties.getPassword());
-            }
-
-            if (StringUtils.hasLength(properties.getClientId())) {
-                factory.setClientID(properties.getClientId());
-            }
-
-            factory.setReceiveLocalOnly(properties.isReceiveLocalOnly());
-
-            factory.setReceiveNoWaitLocalOnly(properties.isReceiveNoWaitLocalOnly());
-
-            configureDeserializationPolicy(properties, factory);
-
-            // User callback point to allow for control over Qpid JMS ConnectionFactory
-            // configuration that overrides the properties previously set
-            customizeFactoryConfiguration(factory);
-
-            return factory;
-        } catch (Exception ex) {
-            LOG.error("Exception while createing the AMQP 1.0 JMS Connection Factory.", ex);
-            throw new IllegalStateException("Failed to create the AMQP 1.0 JMS ConnectionFactory, " +
-                "make sure the client Jar is on the Classpath.", ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void configureDeserializationPolicy(AMQP10JMSProperties properties, JmsConnectionFactory factory) {
-        JmsDefaultDeserializationPolicy deserializationPolicy =
-            (JmsDefaultDeserializationPolicy) factory.getDeserializationPolicy();
-
+        JmsDefaultDeserializationPolicy deserializationPolicy = (JmsDefaultDeserializationPolicy) factory.getDeserializationPolicy();
         if (!ObjectUtils.isEmpty(properties.getDeserializationPolicy().getAllowList())) {
-            deserializationPolicy.setAllowList(StringUtils.collectionToCommaDelimitedString(
-                properties.getDeserializationPolicy().getAllowList()));
+            deserializationPolicy.setAllowList(StringUtils.collectionToCommaDelimitedString(properties.getDeserializationPolicy().getAllowList()));
         }
-
         if (!ObjectUtils.isEmpty(properties.getDeserializationPolicy().getDenyList())) {
-            deserializationPolicy.setDenyList(StringUtils.collectionToCommaDelimitedString(
-                properties.getDeserializationPolicy().getDenyList()));
+            deserializationPolicy.setDenyList(StringUtils.collectionToCommaDelimitedString(properties.getDeserializationPolicy().getDenyList()));
         }
     }
 

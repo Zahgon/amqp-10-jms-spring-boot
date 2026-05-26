@@ -45,3 +45,8 @@ target
 eclipse-classes
 # End of Eclipse IDE files
 
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

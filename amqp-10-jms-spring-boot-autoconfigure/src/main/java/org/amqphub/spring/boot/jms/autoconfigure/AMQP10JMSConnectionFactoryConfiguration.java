@@ -27,7 +27,6 @@ import org.springframework.boot.jms.autoconfigure.JmsProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jms.connection.CachingConnectionFactory;
-
 import jakarta.jms.ConnectionFactory;
 
 /**
@@ -47,24 +46,14 @@ public class AMQP10JMSConnectionFactoryConfiguration {
 
         @Bean(name = "jmsConnectionFactory")
         @ConditionalOnProperty(prefix = "spring.jms.cache", name = "enabled", havingValue = "true", matchIfMissing = true)
-        CachingConnectionFactory cachingJmsConnectionFactory(
-            AMQP10JMSProperties properties, ObjectProvider<AMQP10JMSConnectionFactoryCustomizer> factoryCustomizers, JmsProperties jmsProperties) {
-
-            JmsProperties.Cache cacheProperties = jmsProperties.getCache();
-            CachingConnectionFactory connectionFactory = new CachingConnectionFactory(
-                createQpidJMSConnectionFactory(properties, factoryCustomizers));
-            connectionFactory.setCacheConsumers(cacheProperties.isConsumers());
-            connectionFactory.setCacheProducers(cacheProperties.isProducers());
-            connectionFactory.setSessionCacheSize(cacheProperties.getSessionCacheSize());
-            return connectionFactory;
+        CachingConnectionFactory cachingJmsConnectionFactory(AMQP10JMSProperties properties, ObjectProvider<AMQP10JMSConnectionFactoryCustomizer> factoryCustomizers, JmsProperties jmsProperties) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Bean(name = "jmsConnectionFactory")
         @ConditionalOnProperty(prefix = "spring.jms.cache", name = "enabled", havingValue = "false", matchIfMissing = false)
-        JmsConnectionFactory jmsConnectionFactory(
-            AMQP10JMSProperties properties, ObjectProvider<AMQP10JMSConnectionFactoryCustomizer> factoryCustomizers, JmsProperties jmsProperties) {
-
-            return createQpidJMSConnectionFactory(properties, factoryCustomizers);
+        JmsConnectionFactory jmsConnectionFactory(AMQP10JMSProperties properties, ObjectProvider<AMQP10JMSConnectionFactoryCustomizer> factoryCustomizers, JmsProperties jmsProperties) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -74,17 +63,12 @@ public class AMQP10JMSConnectionFactoryConfiguration {
     static class PooledConnectionFactoryConfiguration {
 
         @Bean(destroyMethod = "stop")
-        JmsPoolConnectionFactory jmsConnectionFactory(
-            AMQP10JMSProperties properties, ObjectProvider<AMQP10JMSConnectionFactoryCustomizer> factoryCustomizers, JmsProperties jmsProperties) {
-
-            final ConnectionFactory cf = createQpidJMSConnectionFactory(properties, factoryCustomizers);
-
-            return new AMQP10JMSJmsPoolConnectionFactoryFactory(properties.getPool()).createPooledConnectionFactory(cf);
+        JmsPoolConnectionFactory jmsConnectionFactory(AMQP10JMSProperties properties, ObjectProvider<AMQP10JMSConnectionFactoryCustomizer> factoryCustomizers, JmsProperties jmsProperties) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static JmsConnectionFactory createQpidJMSConnectionFactory(AMQP10JMSProperties properties, ObjectProvider<AMQP10JMSConnectionFactoryCustomizer> factoryCustomizers) {
-        return new AMQP10JMSConnectionFactoryFactory(properties, factoryCustomizers)
-            .createConnectionFactory(JmsConnectionFactory.class);
+        return new AMQP10JMSConnectionFactoryFactory(properties, factoryCustomizers).createConnectionFactory(JmsConnectionFactory.class);
     }
 }

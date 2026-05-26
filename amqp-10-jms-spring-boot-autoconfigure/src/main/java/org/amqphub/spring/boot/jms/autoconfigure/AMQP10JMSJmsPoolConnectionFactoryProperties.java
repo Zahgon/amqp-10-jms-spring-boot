@@ -17,9 +17,7 @@
 package org.amqphub.spring.boot.jms.autoconfigure;
 
 import java.time.Duration;
-
 import org.springframework.boot.jms.autoconfigure.JmsPoolConnectionFactoryProperties;
-
 import jakarta.jms.JMSContext;
 
 /**
@@ -46,7 +44,7 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      * @return if the session pool blocks when full.
      */
     public boolean isBlockIfSessionPoolIsFull() {
-        return isBlockIfFull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,14 +55,14 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      *      If true the session API will block if it is full.
      */
     public void setBlockIfSessionPoolIsFull(boolean blockIfSessionPoolIsFull) {
-        setBlockIfFull(blockIfSessionPoolIsFull);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the amount of time a session pool operation blocks if configured to do so.
      */
     public Duration getBlockIfSessionPoolIsFullTimeout() {
-        return getBlockIfFullTimeout();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +73,7 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      *      The duration to wait before throwing an error due to session pool being full.
      */
     public void setBlockIfSessionPoolIsFullTimeout(long blockIfSessionPoolIsFullTimeout) {
-        setBlockIfFullTimeout(Duration.ofMillis(blockIfSessionPoolIsFullTimeout));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,28 +84,28 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      *      The duration to wait before throwing an error due to session pool being full.
      */
     public void setBlockIfSessionPoolIsFullTimeout(Duration blockIfSessionPoolIsFullTimeout) {
-        setBlockIfFullTimeout(blockIfSessionPoolIsFullTimeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the time a connection must be idle before being a candidate for eviction.
      */
     public Duration getConnectionIdleTimeout() {
-        return getIdleTimeout();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Connection idle timeout for connections that are not currently in use.
      */
     public void setConnectionIdleTimeout(long connectionIdleTimeout) {
-        setIdleTimeout(Duration.ofMillis(connectionIdleTimeout));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Connection idle timeout for connections that are not currently in use.
      */
     public void setConnectionIdleTimeout(Duration connectionIdleTimeout) {
-        setIdleTimeout(connectionIdleTimeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +115,7 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      * @see #getIdleTimeout()
      */
     public Duration getConnectionCheckInterval() {
-        return getTimeBetweenExpirationCheck();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +128,7 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      * @see #setIdleTimeout(Duration)
      */
     public void setConnectionCheckInterval(long connectionCheckInterval) {
-        setTimeBetweenExpirationCheck(Duration.ofMillis(connectionCheckInterval));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,14 +141,14 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      * @see #setIdleTimeout(Duration)
      */
     public void setConnectionCheckInterval(Duration connectionCheckInterval) {
-        setTimeBetweenExpirationCheck(connectionCheckInterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return if the pooled {@link JMSContext} is used or a provider specific instance.
      */
     public boolean isUseProviderJMSContext() {
-        return useProviderJMSContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,14 +163,14 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      *      Sets if the pooled {@link JMSContext} is used or a provider specific instance.
      */
     public void setUseProviderJMSContext(boolean useProviderJMSContext) {
-        this.useProviderJMSContext = useProviderJMSContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the configured number of explicit destination JMS producers to cache.
      */
     public int getExplicitProducerCacheSize() {
-        return explicitProducerCacheSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,6 +186,6 @@ public final class AMQP10JMSJmsPoolConnectionFactoryProperties extends JmsPoolCo
      *      The total number of explicit destination JMS producers to cache
      */
     public void setExplicitProducerCacheSize(int explicitProducerCacheSize) {
-        this.explicitProducerCacheSize = explicitProducerCacheSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

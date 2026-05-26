@@ -29,6 +29,6 @@ import org.springframework.jms.annotation.EnableJms;
 public class PooledConnectionExample {
 
     public static void main(String[] args) {
-        SpringApplication.run(PooledConnectionExample.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

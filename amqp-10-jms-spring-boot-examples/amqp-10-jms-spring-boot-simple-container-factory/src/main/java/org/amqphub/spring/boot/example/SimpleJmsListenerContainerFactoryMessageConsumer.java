@@ -26,8 +26,8 @@ public class SimpleJmsListenerContainerFactoryMessageConsumer {
 
     private static final Logger LOG = LoggerFactory.getLogger(SimpleJmsListenerContainerFactoryMessageConsumer.class);
 
-    @JmsListener(id="Qpid-JMS", containerFactory="QpidJMSContainerFactory", destination = "example")
+    @JmsListener(id = "Qpid-JMS", containerFactory = "QpidJMSContainerFactory", destination = "example")
     public void processMsg(String message) {
-        LOG.info("============= Received: " + message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

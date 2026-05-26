@@ -28,6 +28,6 @@ public class HelloWorldMessageConsumer {
 
     @JmsListener(destination = "example")
     public void processMsg(String message) {
-        LOG.info("============= Received: " + message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

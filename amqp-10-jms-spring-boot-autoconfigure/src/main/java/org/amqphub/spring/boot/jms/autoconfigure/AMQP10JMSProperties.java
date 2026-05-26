@@ -17,7 +17,6 @@
 package org.amqphub.spring.boot.jms.autoconfigure;
 
 import java.util.List;
-
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.NestedConfigurationProperty;
 
@@ -65,59 +64,59 @@ public class AMQP10JMSProperties {
     private final AMQP10JMSJmsPoolConnectionFactoryProperties pool = new AMQP10JMSJmsPoolConnectionFactoryProperties();
 
     public String getRemoteUrl() {
-        return remoteUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRemoteUrl(String remoteUrl) {
-        this.remoteUrl = remoteUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUsername() {
-        return username;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUsername(String username) {
-        this.username = username;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPassword() {
-        return password;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClientId() {
-        return clientId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClientId(String clientId) {
-        this.clientId = clientId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReceiveLocalOnly() {
-        return receiveLocalOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReceiveLocalOnly(boolean receiveLocalOnly) {
-        this.receiveLocalOnly = receiveLocalOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReceiveNoWaitLocalOnly() {
-        return receiveNoWaitLocalOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReceiveNoWaitLocalOnly(boolean receiveNoWaitLocalOnly) {
-        this.receiveNoWaitLocalOnly = receiveNoWaitLocalOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DeserializationPolicy getDeserializationPolicy() {
-        return deserializationPolicy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP10JMSJmsPoolConnectionFactoryProperties getPool() {
-        return pool;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class DeserializationPolicy {
@@ -134,19 +133,19 @@ public class AMQP10JMSProperties {
         private List<String> denyList;
 
         public List<String> getAllowList() {
-            return this.allowList;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setAllowList(List<String> allowList) {
-            this.allowList = allowList;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<String> getDenyList() {
-            return this.denyList;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setDenyList(List<String> denyList) {
-            this.denyList = denyList;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -17,7 +17,6 @@
 package org.amqphub.spring.boot.jms.service;
 
 import java.util.UUID;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +28,6 @@ import org.springframework.jms.annotation.JmsListener;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.jms.core.MessageCreator;
 import org.springframework.stereotype.Component;
-
 import jakarta.jms.JMSException;
 import jakarta.jms.Message;
 import jakarta.jms.Queue;
@@ -44,7 +42,7 @@ import jakarta.jms.TextMessage;
 public class Requestor {
 
     public static void main(String[] args) {
-        SpringApplication.run(Requestor.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Component
@@ -59,22 +57,7 @@ public class Requestor {
 
         @Override
         public void run(String... strings) throws Exception {
-            final String messageText = "Request";
-            LOG.info("============= Sending: " + messageText);
-            this.jmsTemplate.send("example", new MessageCreator() {
-
-                @Override
-                public Message createMessage(Session session) throws JMSException {
-                    Queue replyQueue = session.createQueue("reply-queue");
-
-                    TextMessage message = session.createTextMessage(messageText);
-
-                    message.setJMSCorrelationID(correlationID.toString());
-                    message.setJMSReplyTo(replyQueue);
-
-                    return message;
-                }
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -85,7 +68,7 @@ public class Requestor {
 
         @JmsListener(destination = "reply-queue")
         public void processMsg(String message) {
-            LOG.info("============= Received: " + message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

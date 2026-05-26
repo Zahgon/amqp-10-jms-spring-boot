@@ -33,7 +33,7 @@ import org.springframework.stereotype.Component;
 public class ReplyService {
 
     public static void main(String[] args) {
-        SpringApplication.run(ReplyService.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Component
@@ -43,8 +43,7 @@ public class ReplyService {
 
         @JmsListener(destination = "example")
         public String processMsg(String message) {
-            LOG.info("Reply Service Received: " + message);
-            return message.toUpperCase();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

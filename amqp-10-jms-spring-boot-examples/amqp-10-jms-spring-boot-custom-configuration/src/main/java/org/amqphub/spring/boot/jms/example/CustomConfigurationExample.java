@@ -32,7 +32,7 @@ import org.springframework.jms.annotation.EnableJms;
 public class CustomConfigurationExample {
 
     public static void main(String[] args) {
-        SpringApplication.run(CustomConfigurationExample.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,15 +46,7 @@ public class CustomConfigurationExample {
 
         @Bean
         public AMQP10JMSConnectionFactoryCustomizer myAMQP10Configuration() {
-            return (factory) -> {
-                factory.setUsername("admin");
-                factory.setPassword("admin");
-                factory.setPopulateJMSXUserID(true);
-
-                // Other options such as custom SSLContext can be applied here
-                // where they might otherwise be difficult to set via properties
-                // file or URI.
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
